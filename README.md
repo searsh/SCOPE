@@ -6,26 +6,32 @@ The repository provides the four SCOPE estimators and the six experiments in Sec
 
 ## Reproduce the experiments
 
-Use Python 3.12–3.14. From the repository root, create a virtual environment and run the following commands.
+Sections 5.1–5.4 generate their own data. To run these experiments, use Python 3.12–3.14 and execute the following commands from the repository root.
 
 ~~~sh
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python run.py
+python run.py 5.1 5.2 5.3 5.4
 ~~~
 
 On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. The first run compiles the numerical kernels with Numba. No MATLAB, LaTeX installation or commercial optimization solver is required to run the experiments.
 
 To use the package versions tested on Python 3.12, install with `python -m pip install -r requirements.txt -c constraints.txt`. To run a subset of the experiments, pass one or more section numbers. The synthetic experiments use up to four workers by default. Use `--jobs 1` to run serially.
 
-If you have a code-only copy, `python run.py 5.1 5.2 5.3 5.4` runs all synthetic experiments. For the applications, put the six [input files](data/README.md) under `data/` or point `--data` at their parent directory.
-
 ~~~sh
 python run.py 5.2 5.3 --jobs 8
-python run.py 5.5 5.6 --data data --output outputs
 python -m unittest discover -s tests -v
 ~~~
+
+The repository excludes the application datasets. Follow the [data instructions](data/README.md) to prepare the five images for Section 5.5 and the monthly returns for Section 5.6. Each application can run independently. By default the scripts read `data/`. Use `--data` for a different location.
+
+~~~sh
+python run.py 5.5
+python run.py 5.6
+~~~
+
+Once both datasets are in place, `python run.py` reproduces all six experiments. Use `--output` to specify a different output directory.
 
 | Section | Script | Paper | Generated files in `outputs/` |
 |---|---|---|---|
