@@ -1,4 +1,4 @@
-"""Reproduce one or more numerical experiments from Section 5."""
+"""Reproduce one or more numerical experiments from Section 5 or the A/B appendix."""
 
 import argparse
 import os
@@ -16,6 +16,7 @@ SECTIONS = {
     "5.4": "sensitivity",
     "5.5": "hyperspectral",
     "5.6": "portfolio",
+    "ab": "ab",
 }
 
 
@@ -25,7 +26,7 @@ def main():
         "sections",
         nargs="*",
         metavar="SECTION",
-        help="Any of 5.1, 5.2, 5.3, 5.4, 5.5, 5.6. Default: all six.",
+        help="Choose from " + ", ".join(SECTIONS) + ". Default: all experiments.",
     )
     parser.add_argument(
         "--jobs",
@@ -75,7 +76,8 @@ def main():
     for section in dict.fromkeys(selected):
         start = time.perf_counter()
         name = SECTIONS[section]
-        print(f"Section {section} — {name}", flush=True)
+        label = "A/B appendix" if section == "ab" else f"Section {section} — {name}"
+        print(label, flush=True)
         module = import_module("experiments." + name)
         with threadpool_limits(limits=1, user_api="blas"):
             if section in inputs:

@@ -1,6 +1,6 @@
 # Inputs for the applications
 
-Sections 5.1–5.4 simulate their own observations. For Sections 5.5 and 5.6, obtain the inputs separately and arrange them as shown below. Keep the same relative paths when using `--data` to specify another directory.
+Sections 5.1–5.4 and the A/B experiment simulate their own observations. For Sections 5.5 and 5.6, obtain the inputs separately and arrange them as shown below. Keep the same relative paths when using `--data` to specify another directory.
 
 ~~~text
 data/

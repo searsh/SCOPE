@@ -56,6 +56,7 @@ def save_table(folder, number, labels, methods, rows, *, maximize=False, digits=
     wins = matrix == best
     formats = [digits] * len(methods) if isinstance(digits, int) else digits
     names = {"p": "$p$", "n": "$n$", "kappa": r"$\kappa$"}
+    names.update({s: "$" + s + "$" for s in methods if s.startswith("n=")})
     heads = [names.get(s, s.replace("%", r"\%")) for s in (*labels, *methods)]
     printed = []
     for row, values, bolds in zip(rows, matrix, wins, strict=True):

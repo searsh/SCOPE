@@ -2,22 +2,23 @@
 
 Python implementation of **SCOPE: Spectral Concentration by Distributionally Robust Joint Covariance–Precision Estimation** by Renjie Chen, Viet Anh Nguyen and Huifu Xu. See the [preprint](https://arxiv.org/abs/2511.14146).
 
-The repository provides the four SCOPE estimators and the six experiments in Section 5 of the revised manuscript. Each experiment runs from observations or a specified Gaussian model. Generated tables and figures are written to an ignored directory.
+The repository provides the four SCOPE estimators, the six experiments in Section 5 and the A/B experiment in the appendix of the revised manuscript. Each experiment runs from observations or a specified Gaussian model. Generated tables and figures are written to an ignored directory.
 
 ## Reproduce the experiments
 
-Sections 5.1–5.4 generate their own data. To run these experiments, use Python 3.12–3.14 and execute the following commands from the repository root.
+Sections 5.1–5.4 and the A/B experiment generate their own data. To run these experiments, use Python 3.12–3.14 and execute the following commands from the repository root.
 
 ~~~sh
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python run.py 5.1 5.2 5.3 5.4
+python run.py ab
 ~~~
 
 On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. The first run compiles the numerical kernels with Numba. No MATLAB, LaTeX installation or commercial optimization solver is required to run the experiments.
 
-To use the package versions tested on Python 3.12, install with `python -m pip install -r requirements.txt -c constraints.txt`. To run a subset of the experiments, pass one or more section numbers. The synthetic experiments use up to four workers by default. Use `--jobs 1` to run serially.
+To use the package versions tested on Python 3.12, install with `python -m pip install -r requirements.txt -c constraints.txt`. Pass one or more section numbers or `ab` to run selected experiments. The command `python run.py ab` reproduces the appendix table for ten training experiments and 400 replications per sample size. The synthetic experiments use up to four workers by default. Use `--jobs 1` to run serially.
 
 ~~~sh
 python run.py 5.2 5.3 --jobs 8
@@ -31,7 +32,7 @@ python run.py 5.5
 python run.py 5.6
 ~~~
 
-Once both datasets are in place, `python run.py` reproduces all six experiments. Use `--output` to specify a different output directory.
+Once both datasets are in place, `python run.py` reproduces all seven experiments. Use `--output` to specify a different output directory.
 
 | Section | Script | Paper | Generated files in `outputs/` |
 |---|---|---|---|
@@ -41,8 +42,9 @@ Once both datasets are in place, `python run.py` reproduces all six experiments.
 | 5.4 | [Radius sensitivity](experiments/sensitivity.py) | Figure 4 | `risk_rho_p30.pdf`, risk curves and intersection intervals |
 | 5.5 | [Hyperspectral anomaly detection](experiments/hyperspectral.py) | Figure 5 and Table 6 | Scene and mask PDF, `table6.csv`, `table6.tex` |
 | 5.6 | [Minimum variance portfolios](experiments/portfolio.py) | Table 7 | `table7.csv`, `table7.tex` |
+| Appendix | [A/B tests](experiments/ab.py) | Table EC.1 | `table_ab.csv`, `table_ab.tex` |
 
-The CSV files retain numerical precision. The LaTeX fragments contain tabular environments with the best entry in each comparison in bold. Table 4 uses a dash where the joint risk is undefined. For wide tables, use `\resizebox{\linewidth}{!}{\input{outputs/table4.tex}}` with the graphicx package. See [input data](data/README.md) for the application datasets and [reproduction notes](PROTOCOL.md) for the experimental design, random streams and calibration rules.
+The CSV files retain numerical precision. The LaTeX fragments contain tabular environments with the best entry in each comparison in bold. Comparisons use the unrounded means. Table 4 uses a dash where the joint risk is undefined. For wide tables, use `\resizebox{\linewidth}{!}{\input{outputs/table4.tex}}` with the graphicx package. See [input data](data/README.md) for the application datasets and [reproduction notes](PROTOCOL.md) for the experimental design, random streams and calibration rules.
 
 ## Estimate a covariance–precision pair
 
