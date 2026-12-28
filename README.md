@@ -1,6 +1,6 @@
 # SCOPE
 
-Python implementation of **SCOPE: Spectral Concentration by Distributionally Robust Joint Covariance–Precision Estimation** by Renjie Chen, Viet Anh Nguyen and Huifu Xu. See the [preprint](https://arxiv.org/abs/2511.14146).
+SCOPE jointly estimates covariance and precision matrices using nonlinear eigenvalue shrinkage. This Python implementation supports four choices of divergence.
 
 The repository provides the four SCOPE estimators, the six experiments in Section 5 and the A/B experiment in the appendix of the revised manuscript. Each experiment runs from observations or a specified Gaussian model. Generated tables and figures are written to an ignored directory.
 
@@ -77,4 +77,4 @@ The plug-in constants in Corollary 2 require a positive definite, nonspherical s
 
 - [SCOPE](scope/estimators.py) solves the scalar optimality equations in the nominal eigenbasis. The implementation normalizes by the target scale, brackets the multiplier by doubling, and uses bisection. At saturation it returns the target.
 - [LW-L, LW-NL and LW-Q](scope/benchmarks.py) follow [Ledoit and Wolf (2004)](https://doi.org/10.1016/S0047-259X(03)00096-4), [Ledoit and Wolf (2020)](https://doi.org/10.1214/19-AOS1921) including the null-space formula, and [quadratic inverse shrinkage](https://github.com/oledoit/covShrinkage/blob/main/QIS.m).
-- [WISE and W-DRCOE](scope/validation.py) are implemented in covariance eigenvalue units. See the reference implementations of [Nguyen, Kuhn and Mohajerin Esfahani](https://github.com/nvietanh/wise) and [Yue, Rychener, Kuhn and Nguyen](https://github.com/yvesrychener/covariance_DRO).
+- [WISE and W-DRCOE](scope/validation.py) are implemented in covariance eigenvalue units. Section 5 of the accompanying manuscript cites the original methods. The [reproduction notes](PROTOCOL.md) give the calibration rules.
